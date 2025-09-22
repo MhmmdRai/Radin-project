@@ -14,7 +14,7 @@ const fs = require("fs");
 exports.orderAll = async (req, res) => {
   const id_user = req.decoded.id_user;
   await connection.query(
-    `SELECT * FROM histories WHERE id_user=?`,
+    `SELECT * FROM histories WHERE id_user=? ORDER BY ordered_at DESC`,
     [id_user],
     function (error, rows, fields) {
       if (error) {
@@ -33,7 +33,7 @@ exports.orderAll = async (req, res) => {
 exports.orderPending = async (req, res) => {
   const id_user = req.decoded.id_user;
   await connection.query(
-    `SELECT * FROM histories WHERE id_user=? AND status=0`,
+    `SELECT * FROM histories WHERE id_user=? AND status=0 ORDER BY ordered_at DESC`,
     [id_user],
     function (error, rows, fields) {
       if (error) {

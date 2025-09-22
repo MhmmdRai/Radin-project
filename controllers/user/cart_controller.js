@@ -49,7 +49,7 @@ exports.cartUser = async (req, res) => {
               rows.forEach(row => {
                   const { id_cart, id_user, ...item } = row;
                   item.picture = `${process.env.BASE_URL}/images/product/${row.picture}`; // Modify picture URL
-                  item.checkoutable = item.stock; // Add checkoutable field based on status
+                  item.checkoutable = item.amount <= item.stock; // Add checkoutable field based on status
 
                   if (!result[id_cart]) {
                       result[id_cart] = {
